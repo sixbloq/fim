@@ -1,0 +1,28 @@
+[package]
+name = "fim"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Monitor de integridad de archivos (FIM) en Rust: línea base SHA-256, detección de cambios y vigilancia continua."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/sixbloq/fim"
+keywords = ["file-integrity", "security", "sha256", "monitoring"]
+categories = ["command-line-utilities", "filesystem"]
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = "0.4.45"
+clap = { version = "4.6.10", features = ["derive"] }
+rayon = "1.12.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+walkdir = "3.0.0"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[profile.release]
+lto = true
+strip = true
